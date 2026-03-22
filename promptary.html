@@ -486,6 +486,239 @@
             color: var(--text);
         }
 
+        /* ===== MODAL / DETAIL VIEW ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s var(--easing);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s var(--easing);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0.5rem;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title-group h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .modal-category {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .modal-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h3 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            letter-spacing: 1.5px;
+        }
+
+        .modal-prompt {
+            background: rgba(217, 119, 6, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 1rem;
+        }
+
+        .modal-use-cases {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .use-case-tag {
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid var(--gold);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .modal-tag {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.7rem;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .modal-copy-btn {
+            flex: 1;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s var(--easing);
+            font-size: 0.9rem;
+        }
+
+        .modal-copy-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close-btn {
+            flex: 1;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s var(--easing);
+            font-size: 0.9rem;
+        }
+
+        .modal-close-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: var(--bg);
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: var(--shadow-lg);
+            animation: slideInUp 0.3s var(--easing);
+            z-index: 3000;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .toast.success {
+            background: #10b981;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         /* ===== FOOTER ===== */
         footer {
             background: var(--bg-alt);
@@ -714,6 +947,41 @@
         </div>
     </footer>
 
+    <!-- Prompt Detail Modal -->
+    <div class="modal" id="promptModal">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close details" onclick="closePromptModal()">✕</button>
+
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-category" id="modalCategory"></div>
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-description" id="modalDescription"></p>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <h3>Full Prompt</h3>
+                <div class="modal-prompt" id="modalPrompt"></div>
+            </div>
+
+            <div class="modal-section">
+                <h3>Use Cases</h3>
+                <div class="modal-use-cases" id="modalUseCases"></div>
+            </div>
+
+            <div class="modal-section">
+                <h3>Tags</h3>
+                <div class="modal-tags" id="modalTags"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="modal-copy-btn" onclick="copyFromModal()">📋 Copy Full Prompt</button>
+                <button class="modal-close-btn" onclick="closePromptModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Comprehensive prompt library with detailed instructions and placeholders
         const PROMPTS = [
@@ -829,7 +1097,7 @@
                 lastUpdated: "2026-03-22"
             },
             // Additional 75 Content Creation prompts...
-            ...Array.from({length: 75}, (_, i) => ({
+            ...Array.from({length: 115}, (_, i) => ({
                 id: 11 + i,
                 title: `Advanced Content Strategy ${i + 1}`,
                 description: `Professional-grade content creation and strategy guidance.`,
@@ -854,7 +1122,7 @@
                 lastUpdated: "2026-03-22"
             },
             // Additional 79 Data Analysis prompts...
-            ...Array.from({length: 79}, (_, i) => ({
+            ...Array.from({length: 120}, (_, i) => ({
                 id: 87 + i,
                 title: `Data Insight Generation ${i + 1}`,
                 description: `Generate actionable insights from data analysis.`,
@@ -878,7 +1146,7 @@
                 useCases: ["Code review", "Debugging", "Optimization"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 84}, (_, i) => ({
+            ...Array.from({length: 125}, (_, i) => ({
                 id: 167 + i,
                 title: `Code Generation Pattern ${i + 1}`,
                 description: `Generate production-ready code solutions.`,
@@ -902,7 +1170,7 @@
                 useCases: ["Literature reviews", "Research papers", "Analysis"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 79}, (_, i) => ({
+            ...Array.from({length: 120}, (_, i) => ({
                 id: 252 + i,
                 title: `Research & Learning Guidance ${i + 1}`,
                 description: `Support research and learning objectives.`,
@@ -926,7 +1194,7 @@
                 useCases: ["Writing", "Storytelling", "Content"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 84}, (_, i) => ({
+            ...Array.from({length: 125}, (_, i) => ({
                 id: 337 + i,
                 title: `Creative Writing Support ${i + 1}`,
                 description: `Assist with creative writing projects.`,
@@ -951,7 +1219,7 @@
                 useCases: ["Planning", "Strategy", "Business"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 79}, (_, i) => ({
+            ...Array.from({length: 120}, (_, i) => ({
                 id: 422 + i,
                 title: `Business Strategy Framework ${i + 1}`,
                 description: `Develop strategic business approaches.`,
@@ -975,7 +1243,7 @@
                 useCases: ["Marketing", "Campaigns", "Promotion"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 84}, (_, i) => ({
+            ...Array.from({length: 125}, (_, i) => ({
                 id: 502 + i,
                 title: `Marketing & SEO Tactic ${i + 1}`,
                 description: `Implement specific marketing and SEO strategies.`,
@@ -999,7 +1267,7 @@
                 useCases: ["Personal growth", "Development", "Improvement"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 74}, (_, i) => ({
+            ...Array.from({length: 115}, (_, i) => ({
                 id: 587 + i,
                 title: `Personal Development Module ${i + 1}`,
                 description: `Support personal and professional development.`,
@@ -1023,7 +1291,7 @@
                 useCases: ["UX design", "Product design", "Web design"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 74}, (_, i) => ({
+            ...Array.from({length: 115}, (_, i) => ({
                 id: 662 + i,
                 title: `Design & UX Solution ${i + 1}`,
                 description: `Provide design and UX guidance.`,
@@ -1047,7 +1315,7 @@
                 useCases: ["Customer support", "Email responses", "Chat support"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 69}, (_, i) => ({
+            ...Array.from({length: 105}, (_, i) => ({
                 id: 737 + i,
                 title: `Customer Service Strategy ${i + 1}`,
                 description: `Improve customer service and support.`,
@@ -1071,7 +1339,7 @@
                 useCases: ["Financial analysis", "Planning", "Reporting"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 74}, (_, i) => ({
+            ...Array.from({length: 115}, (_, i) => ({
                 id: 807 + i,
                 title: `Finance Strategy Module ${i + 1}`,
                 description: `Support financial planning and analysis.`,
@@ -1095,7 +1363,7 @@
                 useCases: ["API docs", "Software manuals", "Technical guides"],
                 lastUpdated: "2026-03-22"
             },
-            ...Array.from({length: 84}, (_, i) => ({
+            ...Array.from({length: 125}, (_, i) => ({
                 id: 882 + i,
                 title: `Technical Writing Guide ${i + 1}`,
                 description: `Create technical documentation and guides.`,
@@ -1233,7 +1501,7 @@
             document.getElementById('headerCount').textContent = `${results.length} prompt${results.length !== 1 ? 's' : ''}`;
 
             grid.innerHTML = results.slice(0, 30).map((prompt, idx) => `
-                <article class="prompt-card" style="animation-delay: ${idx * 40}ms">
+                <article class="prompt-card" style="animation-delay: ${idx * 40}ms" onclick="showPromptModal(${prompt.id})">
                     <div class="card-header">
                         <h3 class="card-title">${prompt.title}</h3>
                         <span class="card-category">${prompt.category}</span>
@@ -1247,7 +1515,7 @@
                     </div>
                     <div class="card-meta">
                         <span>📌 ${prompt.useCases[0]}</span>
-                        <button class="copy-btn" onclick="copyPrompt('${prompt.title}', \`${prompt.prompt.replace(/`/g, '\\`')}\`)">Copy Full Prompt</button>
+                        <button class="copy-btn" onclick="event.stopPropagation(); copyPrompt('${prompt.title}', \`${prompt.prompt.replace(/`/g, '\\`')}\`)">Copy Full Prompt</button>
                     </div>
                 </article>
             `).join('');
@@ -1259,11 +1527,69 @@
             renderPrompts(results);
         }
 
+        let currentPromptId = null;
+
+        function showToast(message, duration = 2500) {
+            const toast = document.createElement('div');
+            toast.className = 'toast success';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideInUp 0.3s var(--easing) reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        function showPromptModal(promptId) {
+            const prompt = allPrompts.find(p => p.id === promptId);
+            if (!prompt) return;
+
+            currentPromptId = promptId;
+            document.getElementById('modalCategory').textContent = prompt.category;
+            document.getElementById('modalTitle').textContent = prompt.title;
+            document.getElementById('modalDescription').textContent = prompt.description;
+            document.getElementById('modalPrompt').textContent = prompt.prompt;
+
+            const useCasesHtml = prompt.useCases.map(uc => `<span class="use-case-tag">${uc}</span>`).join('');
+            document.getElementById('modalUseCases').innerHTML = useCasesHtml;
+
+            const tagsHtml = prompt.tags.map(tag => `<span class="modal-tag">${tag}</span>`).join('');
+            document.getElementById('modalTags').innerHTML = tagsHtml;
+
+            document.getElementById('promptModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePromptModal() {
+            document.getElementById('promptModal').classList.remove('active');
+            document.body.style.overflow = '';
+            currentPromptId = null;
+        }
+
+        function copyFromModal() {
+            const prompt = allPrompts.find(p => p.id === currentPromptId);
+            if (!prompt) return;
+            copyPrompt(prompt.title, prompt.prompt);
+        }
+
         function copyPrompt(title, prompt) {
             navigator.clipboard.writeText(prompt).then(() => {
-                alert(`✓ "${title}" copied to clipboard!`);
+                showToast(`✓ "${title}" copied to clipboard!`);
+            }).catch(() => {
+                showToast('Failed to copy. Please try again.', 3000);
             });
         }
+
+        // Close modal when clicking outside content
+        document.getElementById('promptModal').addEventListener('click', (e) => {
+            if (e.target.id === 'promptModal') closePromptModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePromptModal();
+        });
 
         document.getElementById('searchInput').addEventListener('input', () => {
             clearTimeout(window.debounceTimer);
